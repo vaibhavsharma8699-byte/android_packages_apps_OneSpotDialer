@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+android_app_import {
+    name: "OneSpotDialer",
+    apk: "OneSpotDialer.apk",
+    privileged: true,
+    certificate: "platform",
+    system_ext_specific: true,
+    overrides: [
+        "Dialer",
+        "GoogleDialer",
+    ],
+    optional_uses_libs: [
+        "androidx.window.extensions",
+        "androidx.window.sidecar",
+    ],
+    required: [
+        "privapp_whitelist_com.onespot.dialer",
+        "default_permissions_com.onespot.dialer",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp_whitelist_com.onespot.dialer",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "privapp_whitelist_com.onespot.dialer.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "default_permissions_com.onespot.dialer",
+    system_ext_specific: true,
+    sub_dir: "default-permissions",
+    src: "default_permissions_com.onespot.dialer.xml",
+    filename_from_src: true,
+}
